@@ -12,7 +12,7 @@ This skill coordinates multiple specialized AI agents working in parallel:
 - **Revision** — Applies all fixes and glossary corrections for the final output
 
 ```
-User: "翻译这个文档"
+User: "Přeložte tento dokument"
          │
    Team Lead orchestrates:
    translator + term-researcher(s) [parallel]
@@ -51,12 +51,13 @@ ln -s "$(pwd)/claude-translation-skill" ~/.claude/skills/translation-quality
 Just ask Claude Code to translate a document:
 
 ```
-翻译这个文档
-专业翻译 meeting-guide.doc
+Přeložte tento dokument
+profesionální překlad smlouva.docx
+przetłumacz dokument na czeski
 translate with quality check
 ```
 
-The skill auto-triggers on translation tasks involving professional documents.
+The skill auto-triggers on translation tasks involving professional documents. It supports any language pair; examples above show Czech, Polish, and English triggers.
 
 ## Project Structure
 

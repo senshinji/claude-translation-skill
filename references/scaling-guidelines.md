@@ -4,7 +4,7 @@
 
 Single translator handles ≤10 pages safely. Threshold estimates:
 - ~350 paragraphs in HTML ≈ 10 pages
-- ~5000 Chinese characters ≈ 10 pages
+- ~3500 words (Latin-script languages) ≈ 10 pages
 - ~35 paragraphs ≈ 1 page
 
 If the source exceeds 10 pages, the Lead MUST chunk before spawning agents.
@@ -15,7 +15,7 @@ Scan the HTML source and identify boundaries using these strategies (in priority
 
 1. **HTML heading tags**: `<h1>`, `<h2>` — most reliable when present
 2. **Word bold headings**: `<p>` with `<b>` or `font-weight:bold` and larger `font-size` — Word's heading style after `textutil -convert html`
-3. **Chinese section numbering**: paragraphs starting with "一、" "二、" "三、" or "第一章" "第二章" etc.
+3. **Numbered section headings**: paragraphs starting with "1.", "I.", "A.", "Část 1", "Rozdział 1", "Chapter 1", "Kapitel 1", etc.
 
 Rules:
 - NEVER split inside a `<table>...</table>` block
@@ -33,9 +33,9 @@ Chunks: [N]
 
 | Chunk | File | Sections | Pages (est.) |
 |-------|------|----------|-------------|
-| 1 | chunks/chunk-1.html | 一、开幕式 — 三、主旨报告 | ~8 |
-| 2 | chunks/chunk-2.html | 四、分组讨论 — 六、闭幕式 | ~7 |
-| 3 | chunks/chunk-3.html | 附录A — 附录C | ~5 |
+| 1 | chunks/chunk-1.html | 1. Úvod — 3. Hlavní referáty | ~8 |
+| 2 | chunks/chunk-2.html | 4. Diskusní skupiny — 6. Závěr | ~7 |
+| 3 | chunks/chunk-3.html | Příloha A — Příloha C | ~5 |
 ```
 
 ## Merge Protocol (Phase 3.5)
@@ -65,7 +65,7 @@ After all chunk translators complete:
 **term-researcher is global** (1 instance, reads full source):
 - Produces a single unified terminology glossary
 - All translators read the same glossary → consistent terminology across chunks
-- No risk of chunk-A translating "协会" differently from chunk-B
+- No risk of chunk-A translating an organization name differently from chunk-B
 
 **reviewer is global** (1 instance, reads merged first-pass.md):
 - Reviews the complete document as a whole
@@ -86,7 +86,7 @@ Scan the source document; expect ~8-10 proper nouns per page. A 10-page document
 The old category-based split (orgs+places vs persons+technical) created severe workload imbalance (30 vs 67 terms in testing). Instead, split by **search complexity**:
 
 **term-researcher-fast** (Sonnet):
-- Person names → Pinyin transliteration + quick verification (Google Scholar, ResearchGate)
+- Person names → check for officially published form in target language; if none, preserve source form (Google Scholar, ResearchGate, official profiles)
 - Place names, venue names, product names → generally straightforward
 - Output: `/tmp/translation-workspace/glossary-fast.json`
 - Expected: ~40 terms, lighter search load per term

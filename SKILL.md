@@ -1,6 +1,6 @@
 ---
 name: translation-quality
-description: "Comprehensive professional translation skill using Agent Teams. Orchestrates parallel terminology verification, translation with layout preservation, quality review, revision, and professional typesetting — all in one workflow. Use this skill whenever translating documents where accuracy and professional output matter — especially documents with specialized terminology, proper nouns, organization names, or technical content. Triggers on: 'translate with quality check', 'accurate translation', 'verify terminology', 'professional translation', '高质量翻译', '术语核查', '专业翻译', or any translation task involving professional/official documents. Also use when the user has previously encountered translation errors (fabrication, inconsistent terminology, missed content) and wants a more rigorous process. This skill subsumes translation-layout (structure preservation) and formal-doc-layout (professional typesetting) — you do NOT need to invoke those skills separately."
+description: "Comprehensive professional translation skill using Agent Teams. Orchestrates parallel terminology verification, translation with layout preservation, quality review, revision, and professional typesetting — all in one workflow. Use this skill whenever translating documents where accuracy and professional output matter — especially documents with specialized terminology, proper nouns, organization names, or technical content. Supports any language pair; optimized for European languages including Czech, Polish, English, German, French, and others. Triggers on: 'translate with quality check', 'accurate translation', 'verify terminology', 'professional translation', 'přeložit dokument', 'profesionální překlad', 'ověření terminologie', 'przetłumacz dokument', 'profesjonalne tłumaczenie', 'weryfikacja terminologii', or any translation task involving professional/official documents. Also use when the user has previously encountered translation errors (fabrication, inconsistent terminology, missed content) and wants a more rigorous process. This skill subsumes translation-layout (structure preservation) and formal-doc-layout (professional typesetting) — you do NOT need to invoke those skills separately."
 ---
 
 # Translation Quality — Multi-Agent Professional Translation
@@ -15,7 +15,7 @@ This skill orchestrates a complete professional translation pipeline using Agent
 ## Architecture Overview
 
 ```
-              User: "翻译这个文档"
+              User: "Přeložte tento dokument"
                       │
             Team Lead (this session)
             TeamCreate ─ estimate terms
@@ -70,7 +70,7 @@ Read the source document completely. Determine:
 3. If >10 pages: identify chapter boundaries in HTML — look for:
    - `<h1>`, `<h2>` tags, OR
    - Bold paragraphs with larger font-size (Word's heading style), OR
-   - Paragraphs matching "一、" "二、" "三、" etc. (Chinese section numbering)
+   - Paragraphs matching European section numbering: "1.", "I.", "A.", "Část 1", "Rozdział 1", etc.
 4. Group sections into chunks of ≤10 pages each. Never split inside a `<table>` block
 5. Save chunks to /tmp/translation-workspace/chunks/chunk-{N}.html
 6. Record boundaries in /tmp/translation-workspace/chunk-manifest.md
@@ -127,8 +127,9 @@ Issue types by priority: FABRICATION > OMISSION > TERMINOLOGY > ACCURACY > STRUC
 ```
 TeamCreate("translation-team")
 
-Estimate term count: scan source for org suffixes (协会/委员会/公司/集团/局/院/所),
-quoted proper nouns, person names with titles, and English acronyms.
+Estimate term count: scan source for org suffixes (Czech: s.r.o./a.s./spolek/nadace/ministerstvo/úřad;
+Polish: sp. z o.o./S.A./fundacja/stowarzyszenie/ministerstwo; other languages: equivalent legal suffixes),
+quoted proper nouns, person names with titles, and acronyms.
 Heuristic: ~8-10 proper nouns per page. A 7-page doc ≈ 60-70 terms → split mode.
 
 If single chunk (≤10 pages):
@@ -227,9 +228,9 @@ If boundary violations > 0, FIX before saving first-pass.md.
 ANTI-FABRICATION RULES:
 - NEVER invent content not in the source
 - If unclear, mark as [unclear in original]
-- Mark uncertain terminology with [?原文?] for the term-researcher to verify
-- Person names: transliterate from pinyin, never replace with different names
-- Venue names that are proper nouns within a building: transliterate (e.g., 美泉宫 as a conference room → "Meiquangong Hall"), do not translate as the famous landmark
+- Mark uncertain terminology with [?source?] for the term-researcher to verify
+- Person names: preserve as-is or use the officially published form in the target language; never substitute with a different name
+- Venue names that are proper nouns: preserve the source-language name unless an established official translation exists (e.g., a named conference room within a hotel — keep the original name, do not invent a translation)
 - Numbers, dates, booth numbers: copy exactly from source
 
 COMMUNICATION:
@@ -274,7 +275,7 @@ OWNERSHIP:
 TASK:
 1. Read the source document at [SOURCE_PATH]
 2. Extract ALL:
-   - Organization names (协会, 委员会, 公司, 集团, etc.)
+   - Organization names (including legal forms such as s.r.o., a.s., sp. z o.o., S.A., ministry names, etc.)
    - Person names with titles
    - Place names and venue names
    - Event names and conference names
@@ -283,9 +284,9 @@ TASK:
    - Any proper noun
 
 3. For EACH term, verify via web search (try in order):
-   "[原文]" official English name → site:official-website → org's own English page →
-   bilingual government/industry databases → person's published English name
-   If translating EN→ZH, reverse search direction.
+   "[source term]" official [TARGET_LANG] name → site:official-website → org's own [TARGET_LANG] page →
+   bilingual government/industry databases → person's published name in [TARGET_LANG].
+   Adjust search direction to match [TARGET_LANG] as the target.
 
 4. Score confidence: high (2+ sources agree), medium (1 source), low (best judgment)
 5. Record source URLs as evidence for every term
@@ -311,8 +312,8 @@ measure researcher duration for future threshold calibration.
 Same rules as the standard term-researcher prompt, with these overrides:
 - SCOPE: Person names, place names, venue names, product names ONLY
 - Skip: organizations, technical terms, event names (handled by deep researcher)
-- Search strategy: prioritize Google Scholar, ResearchGate, university websites
-- For person names: check published English name, default to standard Pinyin
+- Search strategy: prioritize Google Scholar, ResearchGate, university websites, official personal profiles
+- For person names: check for an officially published form in [TARGET_LANG]; if none found, preserve the source-language name as-is (for Latin-script languages) or use the established transliteration convention
 - OUTPUT: Save to /tmp/translation-workspace/glossary-fast.json
 - Mark your task complete when done. Do NOT write to terminology-glossary.json.
 
@@ -463,7 +464,7 @@ If critical issues remain, SendMessage corrections to translator for another rev
 ### 4.2 Professional Typesetting
 
 Read `references/typesetting-rules.md` for complete font, spacing, page layout, table design, and implementation specifications (docx-js and reportlab). Key principles:
-- English text: Times New Roman; Chinese text: SimSun (宋体)
+- All text: Times New Roman (or Calibri for screen-first documents); ensure full Unicode coverage for diacritics (e.g., č, š, ž, ą, ę, ó, ń)
 - Document title 22pt bold centered; H1 16pt bold; H2 14pt bold; body 12pt regular
 - Tables: thin borders (#999999), gray header (#E8E8E8), full content width
 - A4 page, 1-inch margins, 1.25x line spacing

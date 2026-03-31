@@ -14,7 +14,7 @@ Fabrication — adding content that doesn't exist in the source — is the #1 qu
 
 - [ ] Translate paragraph by paragraph, maintaining 1:1 correspondence
 - [ ] For each paragraph: re-read the source, then write the translation
-- [ ] If you're unsure about a term, mark it: `[?原文?]`
+- [ ] If you're unsure about a term, mark it: `[?source?]`
 - [ ] If content is unclear in the source, mark it: `[unclear in original]`
 - [ ] NEVER add explanatory content not present in the source
 - [ ] NEVER "round up" or "round down" numbers — copy exactly
@@ -24,10 +24,10 @@ Fabrication — adding content that doesn't exist in the source — is the #1 qu
 
 | Risk Area | Wrong Approach | Correct Approach |
 |-----------|---------------|------------------|
-| Numbers | "approximately 500" when source says "近百" | "nearly 100" |
-| Person names | Inventing "John Smith" for 张伟 | "Zhang Wei" (transliterate) |
-| Organization names | Guessing the English name | Search for official English name, or transliterate |
-| Venue names | Translating 美泉宫厅 as "Schönbrunn Palace" | "Meiquangong Hall" (it's a room name) |
+| Numbers | "approximately 500" when source says "about 100" | "about 100" (copy exactly) |
+| Person names | Inventing "Jan Kowalski" for "Jan Novák" | "Jan Novák" (preserve source name) |
+| Organization names | Guessing the target-language name | Search for official name in target language, or preserve source form |
+| Venue names | Translating a named room as a famous landmark | Preserve the room name as-is (it's a proper noun, not a description) |
 | Missing content | Making up plausible content to fill a gap | "[content unclear in original]" |
 | Statistics | Adding percentages or comparisons not in source | Only translate what's stated |
 | Quotes | Paraphrasing or embellishing a quote | Translate the exact quote |

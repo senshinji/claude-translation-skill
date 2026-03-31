@@ -92,49 +92,49 @@ Any "NO" entry is a **CRITICAL** issue and must appear in the Critical Issues se
 ## Example
 
 ```markdown
-## Review Feedback for 第六届蜂王浆大会指南
+## Review Feedback for Program_konference_Varšava_2026.docx
 
 **Source**: /tmp/translation-workspace/source.doc
 **Translation**: /tmp/translation-workspace/first-pass.md
 **Glossary**: /tmp/translation-workspace/terminology-glossary.json
 **Reviewer**: reviewer
-**Date**: 2026-03-11
+**Date**: 2026-03-31
 
 ---
 
 ### Critical Issues (MUST fix before release)
 
 1. [Location: Page 2, Schedule Table, Row 5]
-   **FABRICATION**: "The expo attracted over 500 exhibitors from 30 countries"
-   — Source says: "近百家参展商参展" (nearly 100 exhibitors)
-   — Fix: "Nearly 100 exhibitors participated in the exhibition"
+   **FABRICATION**: "Na výstavě se zúčastnilo přes 500 vystavovatelů z 30 zemí"
+   — Source says: "W wystawie wzięło udział około 100 wystawców" (about 100 exhibitors)
+   — Fix: "Na výstavě se zúčastnilo přibližně 100 vystavovatelů"
 
 2. [Location: Page 3, Para 2]
    **OMISSION**: Source paragraph about registration fees is missing entirely
-   — Source says: "注册费用：正式代表1200元/人，学生代表600元/人"
-   — Fix: Add "Registration fee: 1,200 RMB per regular delegate, 600 RMB per student delegate"
+   — Source says: "Opłata rejestracyjna: 1 200 PLN (delegaci), 600 PLN (studenci)"
+   — Fix: Add "Registrační poplatek: 1 200 PLN (delegáti), 600 PLN (studenti)"
 
 ### Major Issues (SHOULD fix)
 
 1. [Location: Page 1, Header]
-   **TERMINOLOGY**: "China Bee Product Committee"
-   — Glossary specifies: "China Bee Products Association (CBPA)" (high confidence)
+   **TERMINOLOGY**: "Ministerstvo zahraničních vztahů Polska"
+   — Glossary specifies: "Ministerstwo Spraw Zagranicznych" → "Ministerstvo zahraničních věcí Polska" (high confidence)
    — Fix: Replace with glossary term
 
 2. [Location: Page 2, Schedule Table, Row 3]
-   **ACCURACY**: "March 16, 2025"
-   — Source says: "2025年3月15日"
-   — Fix: "March 15, 2025"
+   **ACCURACY**: "16. března 2026"
+   — Source says: "15 marca 2026"
+   — Fix: "15. března 2026"
 
 3. [Location: Throughout]
-   **STRUCTURE**: Schedule table has 12 rows but source has 14 rows — 2 meal break rows were extracted as free text below the table
-   — Fix: Move meal break rows back into the table
+   **STRUCTURE**: Schedule table has 12 rows but source has 14 rows — 2 break rows were extracted as free text below the table
+   — Fix: Move break rows back into the table
 
 ### Minor Issues (CONSIDER fixing)
 
 1. [Location: Page 1, Welcome section]
-   **REGISTER**: "Hey everyone, welcome to the conference!"
-   — Suggestion: "Distinguished guests and delegates, welcome to the Sixth Royal Jelly Conference"
+   **REGISTER**: "Ahoj všichni, vítejte na konferenci!"
+   — Suggestion: "Vážení hosté a delegáti, vítejte na mezinárodní konferenci"
 
 ---
 
