@@ -42,7 +42,7 @@
 
 | Category | Examples | Search Strategy |
 |----------|----------|-----------------|
-| `organization` | 协会, 委员会, 公司 | Search official website for English name |
+| `organization` | ministries, s.r.o., sp. z o.o., foundations, associations | Search official website for name in target language |
 | `person` | Speaker names, author names | Search published papers/profiles for English name |
 | `place` | City names, country names | Standard geographic translation |
 | `venue` | Conference rooms, hotel names | Check hotel/venue website; transliterate if proper noun |
@@ -56,8 +56,8 @@
 ```json
 {
   "metadata": {
-    "source_language": "Chinese",
-    "target_language": "English",
+    "source_language": "Czech",
+    "target_language": "Polish",
     "document_type": "conference agenda",
     "total_terms": 3,
     "high_confidence": 2,
@@ -69,38 +69,36 @@
   },
   "terms": [
     {
-      "original": "中国蜂产品协会",
+      "original": "Ministerstvo zahraničních věcí České republiky",
       "category": "organization",
-      "context": "中国蜂产品协会蜂王浆专业委员会主办",
-      "translation": "China Bee Products Association (CBPA)",
+      "context": "Konferenci pořádá Ministerstvo zahraničních věcí České republiky",
+      "translation": "Ministerstwo Spraw Zagranicznych Republiki Czeskiej",
       "confidence": "high",
       "sources": [
-        "https://www.cbpa.org.cn/english/",
-        "https://en.wikipedia.org/wiki/China_Bee_Products_Association"
+        "https://www.mzv.cz/pl",
+        "https://pl.wikipedia.org/wiki/Ministerstwo_Spraw_Zagranicznych_Czech"
       ],
-      "notes": "Official English name found on CBPA's own English-language page"
+      "notes": "Official Polish name found on the ministry's Polish-language web page"
     },
     {
-      "original": "蜂王浆专业委员会",
+      "original": "Úřad vlády České republiky",
       "category": "organization",
-      "context": "中国蜂产品协会蜂王浆专业委员会主办",
-      "translation": "Royal Jelly Professional Committee",
+      "context": "Ve spolupráci s Úřadem vlády České republiky",
+      "translation": "Kancelaria Rządu Republiki Czeskiej",
       "confidence": "high",
       "sources": [
-        "https://www.cbpa.org.cn/committees/royal-jelly/"
+        "https://vlada.gov.cz/pl/"
       ],
-      "notes": "Sub-committee of CBPA; name found on CBPA committee listing page"
+      "notes": "Official Polish equivalent confirmed on the government office's Polish page"
     },
     {
-      "original": "美泉宫厅",
+      "original": "Sál Bedřicha Smetany",
       "category": "venue",
-      "context": "会议地点：北京国际饭店美泉宫厅",
-      "translation": "Meiquangong Hall",
+      "context": "Slavnostní zahájení proběhne v Sálu Bedřicha Smetany",
+      "translation": "Sala Bedřicha Smetany",
       "confidence": "medium",
-      "sources": [
-        "https://www.bih.com.cn/facilities/"
-      ],
-      "notes": "Conference room name within Beijing International Hotel. Transliterated rather than translated as 'Schönbrunn Palace' — it's a room name, not the Austrian palace."
+      "sources": [],
+      "notes": "Named concert hall — proper noun preserved in source form, only adapted to Polish spelling conventions (no translation of the name itself)"
     }
   ]
 }

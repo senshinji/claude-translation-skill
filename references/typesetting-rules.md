@@ -6,8 +6,11 @@ These rules produce clean, formal document output suitable for conference procee
 
 | Context | Font | Fallback |
 |---------|------|----------|
-| English text (all elements) | Times New Roman | serif |
-| Chinese text (all elements) | SimSun (宋体) | STSong, Songti SC |
+| Latin-script text (all elements) | Times New Roman | serif |
+| Latin-script text (screen-first) | Calibri | sans-serif |
+| CJK text (if present) | SimSun (宋体) | STSong, Songti SC |
+
+**Important for European languages**: Use a font with full Unicode Latin Extended coverage to correctly render diacritics such as Czech (č, š, ž, ř, ě, ů) and Polish (ą, ę, ó, ś, ź, ż, ń, ł). Times New Roman and Calibri both support these characters on modern systems.
 
 ## Size and Weight Hierarchy
 
@@ -141,7 +144,7 @@ styles = {
 
 ## Quality Checklist
 
-- [ ] All English in Times New Roman, all Chinese in SimSun/宋体
+- [ ] All text in Times New Roman (or Calibri); diacritics render correctly (č, š, ą, ę, etc.)
 - [ ] Heading hierarchy visually distinguishable (title → section → subsection → body)
 - [ ] Consistent spacing rhythm between same-level elements
 - [ ] Table headers bold, centered, gray background; numbers right-aligned
